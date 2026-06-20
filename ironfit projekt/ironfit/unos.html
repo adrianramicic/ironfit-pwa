@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dodaj recept - Ironfit.hr</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="header">
+        <h1>IRON<span>FIT</span>.hr</h1>
+        <p class="header-tagline">sportska prehrana &amp; recepti</p>
+    </div>
+
+    <div id="nav">
+        <ul>
+            <li><a href="index.php">Početna</a></li>
+            <li><a href="kategorija.php">Doručak</a></li>
+            <li><a href="kategorija.php">Ručak</a></li>
+            <li><a href="kategorija.php">Večera</a></li>
+            <li><a href="kategorija.php">Užina</a></li>
+            <li><a href="unos.html" class="aktivan">Dodaj recept</a></li>
+            <li><a href="administrator.php">Administracija</a></li>
+        </ul>
+    </div>
+
+    <div id="forma-wrap">
+
+        <h2>Dodaj novi recept</h2>
+        <p class="forma-opis">
+            Ispuni sve podatke o receptu i klikni na gumb za slanje. 
+            Recept će biti vidljiv na stranici ako je označena opcija prikaza.
+        </p>
+
+        <form name="forma_recept" action="skripta.php" method="POST" enctype="multipart/form-data">
+
+            <div class="forma-grupa">
+                <label for="naslov">Naslov recepta</label>
+                <input type="text" name="naslov" id="naslov" placeholder="npr. Proteinska kaša s bananama" autocomplete="off">
+            </div>
+
+            <div class="forma-red">
+                <div class="forma-grupa">
+                    <label for="kategorija">Kategorija</label>
+                    <select name="kategorija" id="kategorija">
+                        <option value="">-- odaberi kategoriju --</option>
+                        <option value="Doručak">Doručak</option>
+                        <option value="Ručak">Ručak</option>
+                        <option value="Večera">Večera</option>
+                        <option value="Užina">Užina</option>
+                    </select>
+                </div>
+
+                <div class="forma-grupa">
+                    <label for="slika">Slika recepta</label>
+                    <input type="file" name="slika" id="slika" accept="image/*">
+                </div>
+            </div>
+
+            <div class="forma-grupa">
+                <label for="sazetak">Kratki sažetak</label>
+                <textarea name="sazetak" id="sazetak" placeholder="Kratki opis recepta koji će se prikazati na naslovnoj stranici i ispod naslova članka (2-3 rečenice)..."></textarea>
+            </div>
+
+            <div class="forma-grupa">
+                <label for="tekst">Tekst recepta</label>
+                <textarea name="tekst" id="tekst" class="velika" placeholder="Ovdje upiši cijeli recept — sastojke, pripremu, savjete...&#10;&#10;Primjer:&#10;Sastojci:&#10;- 80g zobenih pahuljica&#10;- 250ml mlijeka&#10;&#10;Priprema:&#10;1. Zagrijati mlijeko u loncu..."></textarea>
+            </div>
+
+            <div class="forma-grupa-checkbox">
+                <input type="checkbox" name="prikazi" id="prikazi" value="1">
+                <label for="prikazi">Prikaži recept na stranici (ako nije označeno, recept se sprema ali nije vidljiv posjetiteljima)</label>
+            </div>
+
+            <button type="submit" name="submit" class="btn-submit">Objavi recept</button>
+
+        </form>
+
+    </div>
+
+    <div id="footer">
+        <p>Adrian Ramičić &nbsp;&bull;&nbsp; <a href="mailto:aramicic@tvz.hr">aramicic@tvz.hr</a> &nbsp;&bull;&nbsp; &copy; 2026 Ironfit.hr</p>
+    </div>
+
+</body>
+</html>
